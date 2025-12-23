@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Clicker do Bolo 🍰</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial;
+    background: #f7c6d0;
+    display: flex;
+  }
+
+  /* LADO ESQUERDO */
+  #esquerda {
+    width: 260px;
+    background: #ffb3c6;
+    padding: 15px;
+    color: #000;
+    text-align: center;
+  }
+
+  /* JOGO */
+  #jogo {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #bolo {
+    font-size: 140px;
+    cursor: pointer;
+  }
+
+  /* LOJA */
+  #loja {
+    width: 300px;
+    background: #ff8fab;
+    padding: 10px;
+    overflow-y: auto;
+    height: 100vh;
+    color: white;
+  }
+
+  button {
+    width: 100%;
+    margin: 6px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  #renascer {
+    margin-top: 20px;
+    background: gold;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAINEL ESQUERDO -->
+<div id="esquerda">
+  <h2>❤️ Você gostou?</h2>
+  <p>
+    Se você gostou do jogo<br>
+    e quer <b>mais melhorias</b><br>
+    ou <b>outros jogos como este</b> 🎮
+  </p>
+
+  <h3>Me dê R$1,00 😊</h3>
+
+  <p><b>PIX:</b></p>
+  <p>+55 21 99081-3733</p>
+
+  <p style="font-size:12px;">
+    Seu apoio ajuda a criar<br>
+    mais jogos incríveis 🙌
+  </p>
+</div>
+
+<!-- JOGO -->
+<div id="jogo">
+  <h1>🍰 Clicker do Bolo 🍰</h1>
+
+  <h2>Bolos: <span id="bolos">0</span></h2>
+  <h3>Por clique: <span id="pc">1</span></h3>
+  <h3>Por segundo: <span id="ps">0</span></h3>
+  <h3>Bônus renascimento: <span id="bonus">0</span>%</h3>
+  <h3>Renascimentos: <span id="rens">0</span>/100</h3>
+
+  <div id="bolo" onclick="clicar()">🍰</div>
+
+  <button id="renascer" onclick="renascer()">
+    🔄 RENASCER<br>
+    Custo: <span id="custoRen">1.000.000.000</span>
+  </button>
+</div>
+
+<!-- LOJA -->
+<div id="loja">
+  <h2>🛒 Melhorias</h2>
+
+  <!-- DO MAIS BARATO PRO MAIS CARO -->
+  <button onclick="buy(10,'c',1)">+1 por clique (10)</button>
+  <button onclick="buy(25,'s',1)">+1 por segundo (25)</button>
+  <button onclick="buy(50,'c',5)">+5 por clique (50)</button>
+  <button onclick="buy(100,'s',5)">+5 por segundo (100)</button>
+
+  <button onclick="buy(200,'c',20)">+20 por clique (200)</button>
+  <button onclick="buy(500,'s',25)">+25 por segundo (500)</button>
+
+  <button onclick="buy(1000,'c',100)">+100 por clique (1k)</button>
+  <button onclick="buy(3000,'s',150)">+150 por segundo (3k)</button>
+
+  <button onclick="buy(5000,'c',500)">+500 por clique (5k)</button>
+  <button onclick="buy(15000,'s',800)">+800 por segundo (15k)</button>
+
+  <button onclick="buy(20000,'c',2000)">+2k por clique (20k)</button>
+  <button onclick="buy(80000,'s',5000)">+5k por segundo (80k)</button>
+
+  <button onclick="buy(100000,'c',10000)">+10k por clique (100k)</button>
+</div>
+
+<script>
+  let bolos = 0;
+  let porClique = 1;
+  let porSegundo = 0;
+
+  let renascimentos = 0;
+  let bonus = 0;
+  let custoRen = 1_000_000_000;
+
+  function clicar() {
+    bolos += porClique * (1 + bonus / 100);
+    atualizar();
+  }
+
+  function buy(custo, tipo, valor) {
+    if (bolos >= custo) {
+      bolos -= custo;
+      if (tipo === 'c') porClique += valor;
+      if (tipo === 's') porSegundo += valor;
+      atualizar();
+    }
+  }
+
+  function renascer() {
+    if (renascimentos >= 100) {
+      alert("🎉 VOCÊ GANHOU!");
+      return;
+    }
+
+    if (bolos >= custoRen) {
+      bolos = 0;
+      porClique = 1;
+      porSegundo = 0;
+
+      renascimentos++;
+      bonus += 1;
+      custoRen = Math.floor(custoRen * 1.5);
+
+      atualizar();
+
+      if (renascimentos === 100) {
+        alert("🎉 VOCÊ GANHOU!");
+      }
+    }
+  }
+
+  function atualizar() {
+    document.getElementById("bolos").innerText = Math.floor(bolos);
+    document.getElementById("pc").innerText = porClique;
+    document.getElementById("ps").innerText = porSegundo;
+    document.getElementById("bonus").innerText = bonus;
+    document.getElementById("rens").innerText = renascimentos;
+    document.getElementById("custoRen").innerText =
+      custoRen.toLocaleString("pt-BR");
+  }
+
+  setInterval(() => {
+    bolos += porSegundo * (1 + bonus / 100);
+    atualizar();
+  }, 1000);
+</script>
+
+</body>
+</html>
+
+
+
